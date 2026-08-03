@@ -1,0 +1,84 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-07-13 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "phone",
+  "lead_name",
+  "reference_doctype",
+  "reference_docname",
+  "column_break_1",
+  "call_status",
+  "last_call_id",
+  "call_outcome"
+ ],
+ "fields": [
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phone (E.164)",
+   "options": "Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lead_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Ref DocType",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_docname",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "CRM Record",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "call_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Call Status",
+   "options": "Pending\nQueued\nIn Progress\nCompleted\nFailed\nNo Answer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_call_id",
+   "fieldtype": "Data",
+   "label": "Last Retell Call ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "call_outcome",
+   "fieldtype": "Data",
+   "label": "Outcome",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-07-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Logtex CRM",
+ "name": "Call Campaign Lead",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

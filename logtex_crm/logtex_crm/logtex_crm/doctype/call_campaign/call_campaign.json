@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "CAMP-.YYYY.-.#####",
+ "creation": "2026-07-13 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "campaign_name",
+  "project",
+  "status",
+  "column_break_head",
+  "from_number",
+  "retell_agent_id",
+  "batch_call_id",
+  "config_section",
+  "campaign_source",
+  "description",
+  "leads_section",
+  "leads"
+ ],
+ "fields": [
+  {
+   "fieldname": "campaign_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Campaign Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "label": "Project (Nexosz Project)",
+   "options": "Nexosz Project"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nRunning\nCompleted\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_number",
+   "fieldtype": "Data",
+   "label": "From Number (E.164)",
+   "description": "Если пусто — берётся из настроек Logtex CRM"
+  },
+  {
+   "fieldname": "retell_agent_id",
+   "fieldtype": "Data",
+   "label": "Retell Agent ID (override)"
+  },
+  {
+   "fieldname": "batch_call_id",
+   "fieldtype": "Data",
+   "label": "Retell Batch Call ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "config_section",
+   "fieldtype": "Section Break",
+   "label": "Параметры"
+  },
+  {
+   "fieldname": "campaign_source",
+   "fieldtype": "Data",
+   "label": "Campaign Source Tag",
+   "description": "Напр. Serbia_call_07.07.26 — прокидывается в карточки"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "leads_section",
+   "fieldtype": "Section Break",
+   "label": "Номера для обзвона"
+  },
+  {
+   "fieldname": "leads",
+   "fieldtype": "Table",
+   "label": "Leads",
+   "options": "Call Campaign Lead"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-07-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Logtex CRM",
+ "name": "Call Campaign",
+ "naming_rule": "Expression (Old Style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "campaign_name",
+ "track_changes": 1
+}

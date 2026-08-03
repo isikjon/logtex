@@ -1,0 +1,21 @@
+# --- секреты: в репозиторий не попадают ---
+mail_accounts.local.json      # пароли почтовых ящиков
+*.local.json
+.env
+*.env
+!.env.example
+secrets/
+*.pem
+*.key
+id_rsa*
+
+# --- личная переписка с заказчиком, не для публикации ---
+kwork-track-*/
+
+# --- служебное ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+node_modules/
+*.log

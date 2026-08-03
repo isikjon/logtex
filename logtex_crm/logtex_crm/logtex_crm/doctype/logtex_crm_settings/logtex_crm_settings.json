@@ -1,0 +1,178 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-07-13 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "auto_create_lead_on_call",
+  "notify_on_bot_suggestion",
+  "auto_deal_on_quote_request",
+  "dedupe_strict",
+  "default_project",
+  "default_manager",
+  "column_break_gen",
+  "middleware_base_url",
+  "zadarma_section",
+  "zadarma_enabled",
+  "zadarma_api_key",
+  "zadarma_api_secret",
+  "zadarma_webhook_secret",
+  "retell_section",
+  "retell_enabled",
+  "retell_api_key",
+  "retell_webhook_secret",
+  "retell_default_from_number",
+  "number_map_section",
+  "number_map"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "Общие"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_create_lead_on_call",
+   "fieldtype": "Check",
+   "label": "Автосоздавать Lead при звонке с нового номера"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_on_bot_suggestion",
+   "fieldtype": "Check",
+   "label": "Уведомлять ответственного менеджера о предложениях бота / Quote Request"
+  },
+  {
+   "fieldname": "auto_deal_on_quote_request",
+   "fieldtype": "Check",
+   "label": "Создавать сделку из запроса автоматически",
+   "description": "Если включено — как только бот зафиксировал запрос на товар, сразу создаётся сделка. Если выключено — сделка создаётся кнопкой «Конвертировать в Deal» в самом запросе."
+  },
+  {
+   "default": "0",
+   "fieldname": "dedupe_strict",
+   "fieldtype": "Check",
+   "label": "Жёстко запрещать дубли (иначе только предупреждение)",
+   "description": "Выкл: показываем предупреждение, но сохранить можно. Вкл: сохранение блокируется."
+  },
+  {
+   "fieldname": "default_project",
+   "fieldtype": "Select",
+   "label": "Project по умолчанию",
+   "options": "\nAmwals\nAlpha\nNG\nLUX"
+  },
+  {
+   "fieldname": "default_manager",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Ответственный по умолчанию (для звонков и заявок бота)",
+   "description": "Кому назначаются карточки и запросы, созданные ботом. Если пусто, они остаются на Guest. Тот, кто заводит карточку руками, остаётся её владельцем."
+  },
+  {
+   "fieldname": "column_break_gen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "middleware_base_url",
+   "fieldtype": "Data",
+   "label": "Публичный базовый URL (https)",
+   "description": "Напр. https://crm.example.com — используется для формирования webhook-адресов"
+  },
+  {
+   "fieldname": "zadarma_section",
+   "fieldtype": "Section Break",
+   "label": "Zadarma (телефония)"
+  },
+  {
+   "default": "0",
+   "fieldname": "zadarma_enabled",
+   "fieldtype": "Check",
+   "label": "Включить Zadarma"
+  },
+  {
+   "fieldname": "zadarma_api_key",
+   "fieldtype": "Data",
+   "label": "Zadarma API Key"
+  },
+  {
+   "fieldname": "zadarma_api_secret",
+   "fieldtype": "Password",
+   "label": "Zadarma API Secret"
+  },
+  {
+   "fieldname": "zadarma_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Zadarma Webhook Secret (для проверки подписи)"
+  },
+  {
+   "fieldname": "retell_section",
+   "fieldtype": "Section Break",
+   "label": "Retell AI"
+  },
+  {
+   "default": "0",
+   "fieldname": "retell_enabled",
+   "fieldtype": "Check",
+   "label": "Включить Retell"
+  },
+  {
+   "fieldname": "retell_api_key",
+   "fieldtype": "Password",
+   "label": "Retell API Key"
+  },
+  {
+   "fieldname": "retell_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Retell Webhook Signing Secret"
+  },
+  {
+   "fieldname": "retell_default_from_number",
+   "fieldtype": "Data",
+   "label": "From-номер по умолчанию (E.164)",
+   "description": "Напр. +48... или +1... — с какого номера идёт исходящий обзвон"
+  },
+  {
+   "fieldname": "number_map_section",
+   "fieldtype": "Section Break",
+   "label": "Маппинг номер → Project / Agent"
+  },
+  {
+   "fieldname": "number_map",
+   "fieldtype": "Table",
+   "label": "Number Map",
+   "options": "Logtex CRM Number Map"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-07-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Logtex CRM",
+ "name": "Logtex CRM Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Sales Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

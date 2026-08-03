@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-07-13 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "phone_prefix",
+  "did_number",
+  "project",
+  "selling_buying_entity",
+  "column_break_1",
+  "retell_agent_id",
+  "language",
+  "label"
+ ],
+ "fields": [
+  {
+   "fieldname": "phone_prefix",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phone Prefix / DID",
+   "reqd": 1,
+   "description": "Префикс или DID, напр. +48 или +1 (матчинг по началу номера, самый длинный выигрывает)"
+  },
+  {
+   "fieldname": "did_number",
+   "fieldtype": "Data",
+   "label": "Exact DID (optional)",
+   "description": "Точный входящий номер линии, если нужно сопоставление по нему"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project (Nexosz Project)",
+   "options": "Nexosz Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "selling_buying_entity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Entity",
+   "options": "\nHABA\nAMWALS"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retell_agent_id",
+   "fieldtype": "Data",
+   "label": "Retell Agent ID"
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "label": "Language / Direction"
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-07-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Logtex CRM",
+ "name": "Logtex CRM Number Map",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

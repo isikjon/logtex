@@ -1,0 +1,22 @@
+[project]
+name = "logtex_crm"
+authors = [
+    { name = "logtex", email = "admin@logtex.local" },
+]
+description = "Кастомизация и интеграции Frappe CRM для logtex (Zadarma, Retell AI, Mailcow, WhatsApp)."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # Runtime-зависимости ставятся вместе с Frappe/Frappe CRM.
+    # Внешние HTTP-вызовы (Zadarma/Retell) используют requests, который уже есть в bench.
+    "requests>=2.28.0",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<16.0.0"
+crm = ">=1.0.0"

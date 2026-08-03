@@ -1,0 +1,228 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "QR-.YYYY.-.#####",
+ "creation": "2026-07-13 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "project",
+  "column_break_head",
+  "responsible_manager",
+  "converted_deal",
+  "party_section",
+  "lead",
+  "contact",
+  "organization",
+  "column_break_party",
+  "product_category",
+  "requested_product_text",
+  "caller_section",
+  "caller_name",
+  "caller_email",
+  "caller_column",
+  "caller_phone",
+  "caller_whatsapp",
+  "source_section",
+  "source_call",
+  "source_retell_call_id",
+  "column_break_source",
+  "notes"
+ ],
+ "fields": [
+  {
+   "default": "Новый запрос",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Новый запрос\nQuote отправлен\nКонвертирован в Deal\nОтклонён",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Project",
+   "options": "\nAmwals\nAlpha\nNG\nLUX"
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "responsible_manager",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Responsible Manager",
+   "options": "User"
+  },
+  {
+   "fieldname": "converted_deal",
+   "fieldtype": "Link",
+   "label": "Converted Deal",
+   "options": "CRM Deal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "party_section",
+   "fieldtype": "Section Break",
+   "label": "Кто спросил"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "options": "CRM Lead",
+   "label": "Lead",
+   "description": "Лид, с которого пришёл запрос (холодный обзвон — компании ещё нет)",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contact",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Contact",
+   "options": "Contact"
+  },
+  {
+   "fieldname": "organization",
+   "fieldtype": "Link",
+   "label": "Organization",
+   "options": "CRM Organization",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_party",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "product_category",
+   "fieldtype": "Select",
+   "label": "Product Category",
+   "options": "\nBerries\nIngredients\nSupplements"
+  },
+  {
+   "fieldname": "requested_product_text",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Requested Product",
+   "description": "Что именно просят (малина / другой товар)"
+  },
+  {
+   "fieldname": "caller_section",
+   "fieldtype": "Section Break",
+   "label": "Caller (from call)"
+  },
+  {
+   "fieldname": "caller_name",
+   "fieldtype": "Data",
+   "label": "Caller Name",
+   "read_only": 1,
+   "description": "Имя, которое назвал звонивший. Может отличаться от контакта в базе.",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "caller_email",
+   "fieldtype": "Data",
+   "label": "Caller Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "caller_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "caller_phone",
+   "fieldtype": "Data",
+   "label": "Caller Phone",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "caller_whatsapp",
+   "fieldtype": "Data",
+   "label": "Caller WhatsApp",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_section",
+   "fieldtype": "Section Break",
+   "label": "Источник"
+  },
+  {
+   "fieldname": "source_call",
+   "fieldtype": "Link",
+   "label": "Source Call",
+   "options": "CRM Call Log"
+  },
+  {
+   "fieldname": "source_retell_call_id",
+   "fieldtype": "Data",
+   "label": "Source Retell Call ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_source",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "То, что услышал бот"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-07-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Logtex CRM",
+ "name": "Quote Request",
+ "naming_rule": "Expression (Old Style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
