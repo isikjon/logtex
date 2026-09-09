@@ -20,3 +20,8 @@ __pycache__/
 .DS_Store
 node_modules/
 *.log
+
+# --- сборка и кэш Python ---
+*.pyo
+dist/
+build/

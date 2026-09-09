@@ -40,7 +40,7 @@ logtex_crm/
 ## Установка
 
 ```bash
-bench get-app https://github.com/isikjon/logtex.git
+bench get-app logtex_crm https://github.com/isikjon/logtex.git
 bench --site <site> install-app logtex_crm
 bench --site <site> migrate
 ```
