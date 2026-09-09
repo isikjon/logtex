@@ -18,6 +18,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .DS_Store
+._*                           # метаданные macOS, попадают при копировании с мака
 node_modules/
 *.log
 
