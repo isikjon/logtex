@@ -53,6 +53,37 @@ SSL: Let's Encrypt, автопродление (`certbot.timer` active) с reloa
 5. Стадии пайплайна **Strategic Sourcing** (в ТЗ не заданы).
 6. WhatsApp Business — по решению (фаза 2).
 
+## Обновление кода на проде
+
+Приложение на сервере — обычный клон этого репозитория (`main` отслеживает `origin/main`),
+поэтому выкладка это:
+
+```bash
+ssh logtex-vps
+cd /home/frappe/frappe-bench/apps/logtex_crm
+sudo -u frappe git pull
+sudo supervisorctl restart all          # нужен, если менялся python-код
+```
+
+Если менялись DocType или кастомные поля — дополнительно
+`sudo -u frappe bench --site onboard.nexosz.com migrate`.
+
+Проверка после выкладки:
+
+```bash
+cd /home/frappe/frappe-bench
+sudo -u frappe bench --site onboard.nexosz.com execute logtex_crm.tests.e2e.run
+sudo -u frappe bench --site onboard.nexosz.com execute logtex_crm.tests.live.check
+```
+
+**Правки вносить только через репозиторий.** Раньше файлы копировали на сервер руками, из-за чего
+прод разъезжался с git: в рабочем дереве лежало 33 файла вне репозитория, а в `setup/email_setup.py`
+хранились пароли от почтовых ящиков открытым текстом. Сейчас пароли лежат в
+`mail_accounts.local.json` (права 600, в `.gitignore`) — этот файл в репозиторий не попадает
+и при переустановке его нужно положить рядом заново, образец — `mail_accounts.example.json`.
+
+---
+
 ## Переустановка с нуля
 `deploy/provision.sh` (идемпотентный) воспроизводит стек на чистом Ubuntu 24.04.
 Скрипты домена/SSL: `rename_domain.sh`, `ssl_setup.sh` (в рабочих заметках).
