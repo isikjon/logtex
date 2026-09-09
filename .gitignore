@@ -1,5 +1,6 @@
 # --- секреты: в репозиторий не попадают ---
-mail_accounts.local.json      # пароли почтовых ящиков
+# пароли почтовых ящиков
+mail_accounts.local.json
 *.local.json
 .env
 *.env
@@ -18,7 +19,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .DS_Store
-._*                           # метаданные macOS, попадают при копировании с мака
+# метаданные macOS, попадают при копировании с мака
+._*
 node_modules/
 *.log
 
