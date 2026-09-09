@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 import datetime
-from logtex_crm.api.retell import _retell_api
+from logtex_crm.api.retell import _retell_api, list_agent_versions
 
 INBOUND = "agent_d1d2f26a7b4011c42229fdc93d"
 
 
 def ts(agent_id=INBOUND):
-    vs = _retell_api("GET", "/get-agent-versions/" + agent_id)
+    vs = list_agent_versions(agent_id)
     print("=== когда менялись версии агента (Haba In) ===")
     for v in (vs if isinstance(vs, list) else []):
         t = v.get("last_modification_timestamp")

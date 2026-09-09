@@ -15,14 +15,16 @@ def check():
 
     print("=== Retell: ключ читается и API отвечает ===")
     try:
-        from logtex_crm.api.retell import _retell_api
-        agents = _retell_api("GET", "/list-agents")
+        from logtex_crm.api.retell import get_agent, list_agents
+        agents = list_agents()
         n = len(agents) if isinstance(agents, list) else "?"
         print(f"  [PASS] Retell API: агентов {n}")
         if isinstance(agents, list):
-            for a in agents[:6]:
-                pcad = a.get("post_call_analysis_data") or []
-                print(f"    - {a.get('agent_name')}: полей извлечения {len(pcad)}"
+            for row in agents[:6]:
+                # В списке настроек бота нет — тянем карточку по коду.
+                pcad = (get_agent(row.get("agent_id")).get("post_call_analysis_data")
+                        or [])
+                print(f"    - {row.get('agent_name')}: полей извлечения {len(pcad)}"
                       f"{'  [ПУСТО!]' if not pcad else ''}")
     except Exception as e:
         print(f"  [FAIL] Retell API: {type(e).__name__}: {str(e)[:180]}")

@@ -77,10 +77,11 @@ def calls():
 
 def retell_account():
     print("=== состояние аккаунта Retell ===")
-    from logtex_crm.api.retell import _retell_api
-    for path in ["/get-concurrency", "/list-phone-numbers"]:
+    from logtex_crm.api.retell import _retell_api, list_phone_numbers
+    for path, call in [("/get-concurrency", lambda: _retell_api("GET", "/get-concurrency")),
+                       ("/v2/list-phone-numbers", list_phone_numbers)]:
         try:
-            r = _retell_api("GET", path)
+            r = call()
             print(f"  {path}: {json.dumps(r, ensure_ascii=False)[:300]}")
         except Exception as e:
             print(f"  {path}: {str(e)[:120]}")

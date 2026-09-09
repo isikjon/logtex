@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import json
-from logtex_crm.api.retell import _retell_api
+from logtex_crm.api.retell import _retell_api, list_agent_versions
 
 INBOUND = "agent_d1d2f26a7b4011c42229fdc93d"
 
@@ -50,7 +50,7 @@ def llm(agent_id=INBOUND):
 def compare_versions(agent_id=INBOUND):
     """Чем отличается опубликованная версия (по ней идут звонки) от текущей."""
     try:
-        vs = _retell_api("GET", "/get-agent-versions/" + agent_id)
+        vs = list_agent_versions(agent_id)
     except Exception as e:
         print(f"  версии недоступны: {str(e)[:120]}")
         return

@@ -24,6 +24,8 @@ import requests
 from logtex_crm.api import utils
 
 RETELL_API_BASE = "https://api.retellai.com"
+# Размер страницы для списочных методов (v2/v3): максимум у Retell — 1000.
+RETELL_LIST_PAGE_SIZE = 200
 
 # Значения interest_level от бота → значения нашего Select.
 _INTEREST_MAP = {
@@ -677,7 +679,7 @@ def reconcile_running_campaigns():
 # --------------------------------------------------------------------------- #
 # Retell API helper
 # --------------------------------------------------------------------------- #
-def _retell_api(method, path, body=None):
+def _retell_api(method, path, body=None, params=None):
     settings = utils.get_settings()
     api_key = settings.get_password_safe("retell_api_key")
     if not api_key:
@@ -685,9 +687,9 @@ def _retell_api(method, path, body=None):
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     url = RETELL_API_BASE + path
     if method == "POST":
-        r = requests.post(url, headers=headers, json=body or {}, timeout=30)
+        r = requests.post(url, headers=headers, params=params, json=body or {}, timeout=30)
     else:
-        r = requests.get(url, headers=headers, timeout=30)
+        r = requests.get(url, headers=headers, params=params, timeout=30)
     if r.status_code >= 400:
         # Retell пишет причину в теле ответа — без неё в интерфейсе виден
         # только «400 Bad Request», по которому невозможно понять, что не так.
@@ -698,6 +700,101 @@ def _retell_api(method, path, body=None):
         frappe.throw(f"Retell отклонил запрос ({r.status_code}): {detail}",
                      title="Ошибка Retell")
     return r.json()
+
+
+def _retell_list(method, path, body=None):
+    """
+    Постраничный обход «версионных» списочных методов Retell (/v2/..., /v3/...).
+
+    Старые методы (GET /list-agents, GET /list-phone-numbers) отдавали просто
+    массив; Retell их отключает (см. deprecation notice от 15.06.2026 и 31.07.2026).
+    Новые отвечают объектом:
+
+        {"items": [...], "pagination_key": "...", "has_more": true}
+
+    поэтому страницы нужно дочитывать до конца — иначе при большом числе ботов
+    или номеров будет виден только первый десяток и поиск бота по имени
+    начнёт «терять» агентов.
+    """
+    items, key, guard = [], None, 0
+    while True:
+        params = {"limit": RETELL_LIST_PAGE_SIZE}
+        if key:
+            params["pagination_key"] = key
+        page = _retell_api(method, path, body=body, params=params)
+
+        # Подстраховка: если метод вдруг ответит старым форматом (голый массив).
+        if isinstance(page, list):
+            items.extend(page)
+            break
+
+        page = page or {}
+        items.extend(page.get("items") or [])
+        key = page.get("pagination_key")
+        guard += 1
+        if not page.get("has_more") or not key or guard >= 50:
+            break
+    return items
+
+
+def list_agents(channel="voice"):
+    """
+    Список ботов: POST /v2/list-agents.
+
+    Замена отключённого GET /list-agents. Фильтр channel отделяет голосовых
+    ботов от чатовых: телефония работает только с голосовыми.
+    """
+    body = {}
+    if channel:
+        body["filter_criteria"] = {
+            "channel": {"type": "string", "op": "eq", "value": channel}
+        }
+    queued = list(getattr(frappe.local, "message_log", None) or [])
+    try:
+        return _retell_list("POST", "/v2/list-agents", body=body)
+    except Exception:
+        if not body:
+            raise
+        # Если Retell не принял фильтр (сменил его формат), забираем всех ботов и
+        # отбираем голосовых у себя: обзвон не должен вставать из-за формы фильтра.
+        #
+        # Сообщение об ошибке тоже убираем: frappe.throw кладёт красное окно в
+        # очередь ДО того, как выбросить исключение, а исключение мы здесь гасим.
+        # Иначе оператор увидит «Ошибка Retell» поверх успешно запущенного обзвона,
+        # решит, что запуск не прошёл, и нажмёт «Запустить» второй раз — лиды
+        # будут обзвонены дважды.
+        try:
+            frappe.local.message_log = queued
+        except Exception:
+            pass
+        frappe.log_error(frappe.get_traceback(), "logtex_crm: retell list-agents filter")
+        rows = _retell_list("POST", "/v2/list-agents", body={})
+        return [r for r in rows if (r.get("channel") or channel) == channel]
+
+
+def list_phone_numbers():
+    """Номера аккаунта: GET /v2/list-phone-numbers (замена GET /list-phone-numbers)."""
+    return _retell_list("GET", "/v2/list-phone-numbers")
+
+
+def list_agent_versions(agent_id):
+    """
+    Версии бота: GET /list-agent-versions/{agent_id}.
+
+    Замена GET /get-agent-versions/{agent_id}, который Retell отключает
+    с 15.09.2026.
+    """
+    return _retell_list("GET", "/list-agent-versions/" + str(agent_id or ""))
+
+
+def get_agent(agent_id):
+    """
+    Полная карточка бота: GET /get-agent/{agent_id}.
+
+    Нужен потому, что новый список (/v2/list-agents) отдаёт только имя и код
+    бота, без настроек: webhook, полей извлечения и признака публикации там нет.
+    """
+    return _retell_api("GET", "/get-agent/" + str(agent_id or "")) or {}
 
 
 def _e164(phone):
@@ -732,7 +829,7 @@ def _resolve_agent_id(value):
     if not value or value.startswith("agent_"):
         return value or None
     try:
-        for a in (_retell_api("GET", "/list-agents") or []):
+        for a in (list_agents() or []):
             if (a.get("agent_name") or "").strip().lower() == value.lower():
                 return a.get("agent_id")
     except Exception:

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json
 import frappe
-from logtex_crm.api.retell import _retell_api
+from logtex_crm.api.retell import _retell_api, list_agent_versions, list_phone_numbers
 
 INBOUND_AGENT = "agent_d1d2f26a7b4011c42229fdc93d"
 
@@ -32,7 +32,7 @@ def show(agent_id=INBOUND_AGENT):
 
 def versions(agent_id=INBOUND_AGENT):
     try:
-        vs = _retell_api("GET", "/get-agent-versions/" + agent_id)
+        vs = list_agent_versions(agent_id)
         print(f"=== версии агента ({len(vs) if isinstance(vs, list) else '?'}) ===")
         for v in (vs if isinstance(vs, list) else [])[-6:]:
             ts = v.get("last_modification_timestamp")
@@ -47,7 +47,7 @@ def versions(agent_id=INBOUND_AGENT):
 
 
 def numbers():
-    nums = _retell_api("GET", "/list-phone-numbers")
+    nums = list_phone_numbers()
     print("=== номера и привязанные агенты ===")
     for n in (nums if isinstance(nums, list) else []):
         print(f"  {n.get('phone_number')} ({n.get('nickname')})")
